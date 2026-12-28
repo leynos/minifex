@@ -3,6 +3,14 @@
 [Documentation contents](contents.md) is the index for the generated project's
 documentation set.
 
+## Minifex proposals
+
+- [Terms of reference](terms-of-reference.md) sets out developer problems,
+  scope and proposed acceptance trials.
+- [Technical design](design.md) explains effect analysis, external contracts
+  and verification evidence.
+- [Roadmap](roadmap.md) sequences delivery and defers operational handlers.
+
 ## Project guides
 
 - [User guide](users-guide.md) explains how to use the generated project and
