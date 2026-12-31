@@ -31,19 +31,20 @@ profile before the instrumented run; those nested Cargo builds contribute no
 coverage and would bypass the serialized group. The targets stay in the crate,
 so an explicit `[[test]]` declaration keeps pointing at an existing file.
 `make check-fmt` verifies Rust formatting with `cargo fmt --all -- --check` and
-Markdown formatting with
-`mdtablefix --check --git --include-untracked --wrap --renumber --breaks --ellipsis --fences`;
-`make fmt` applies the same selection in place and formats Rust sources with
-nightly `rustfmt`. The Markdown selection is Git-aware, so ignored files stay
-untouched and untracked non-ignored files are formatted. `make typecheck`
-type-checks without building via `cargo check`. `make audit` derives the Rust
-workspace root with `cargo metadata`, logs workspace member manifests, and runs
-`cargo audit` once from the workspace root. PR CI skips `make audit` and the
-audit-only setup when `github.actor` is `dependabot[bot]`; that keeps
-whole-lockfile advisories from blocking unrelated Dependabot PRs while human
-PRs retain the audit gate. The compensating control is
-`.github/workflows/audit.yml`, which runs weekly and can also be triggered
-manually. `make coverage` uses `cargo llvm-cov` with `lld`.
+Markdown formatting with `mdtablefix --check`, selecting files with
+`--git --include-untracked` and applying the rules
+`--wrap --renumber --breaks --ellipsis --fences`; `make fmt` applies the same
+selection in place and formats Rust sources with nightly `rustfmt`. The
+Markdown selection is Git-aware, so ignored files stay untouched and untracked
+non-ignored files are formatted. `make typecheck` type-checks without building
+via `cargo check`. `make audit` derives the Rust workspace root with
+`cargo metadata`, logs workspace member manifests, and runs `cargo audit` once
+from the workspace root. PR CI skips `make audit` and the audit-only setup when
+`github.actor` is `dependabot[bot]`; that keeps whole-lockfile advisories from
+blocking unrelated Dependabot PRs while human PRs retain the audit gate. The
+compensating control is `.github/workflows/audit.yml`, which runs weekly and
+can also be triggered manually. `make coverage` uses `cargo llvm-cov` with
+`lld`.
 
 A scheduled `.github/workflows/mutation-testing.yml` workflow also runs
 `cargo-mutants` via the shared reusable workflow, daily and on manual dispatch.
